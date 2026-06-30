@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAWD Web-Based Online Voting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="logo-text">MAWD Election</span>
+                    <span class="logo-badge">ONLINE VOTE</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-view="login">Vote Panel</button>
+                <button class="nav-btn" data-view="results">Live Results</button>
+                <button class="nav-btn" id="admin-settings-btn" title="Admin Settings" style="display: none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        
+        <!-- VIEW: Login / Voter Sign-In -->
+        <section id="view-login" class="app-view active">
+            <div class="welcome-container">
+                <h1 class="welcome-title">Voter Identification</h1>
+                <p class="welcome-subtitle">Please identify yourself to enter the virtual voting booth.</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="voter-name">Full Name</label>
+                        <input type="text" id="voter-name" class="form-input" placeholder="e.g. John Doe" required autocomplete="off">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="margin-top: 2rem;">
+                        <span>Proceed to Ballot</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW: Ballot Screen -->
+        <section id="view-ballot" class="app-view">
+            <div class="ballot-header">
+                <div class="ballot-meta">
+                    <h1>Cast Your Ballot</h1>
+                    <div class="voter-info-pill">
+                        Voter: <span id="ballot-voter-name" class="voter-display-name">Guest</span>
+                    </div>
+                </div>
+                
+                <!-- Category Tabs Navigation -->
+                <div class="ballot-navigation">
+                    <button class="tab-btn active" data-role="President">
+                        <span>President</span>
+                        <span class="badge-count">✓</span>
+                    </button>
+                    <button class="tab-btn" data-role="Secretary">
+                        <span>Secretary</span>
+                        <span class="badge-count">✓</span>
+                    </button>
+                    <button class="tab-btn" data-role="Treasurer">
+                        <span>Treasurer</span>
+                        <span class="badge-count">✓</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Filter Input -->
+            <div style="margin-bottom: 1.5rem; display: flex; gap: 0.5rem; max-width: 400px;">
+                <input type="text" id="candidate-search" class="form-input" placeholder="🔍 Type candidate name to search..." style="padding: 0.55rem 1rem; font-size: 0.95rem; border-radius: 12px; border-width: 2.5px;">
+            </div>
+
+            <!-- TAB: President -->
+            <div id="pane-president" class="category-pane active">
+                <p class="section-instruction">Select one candidate for the position of <strong>President</strong>. You may also leave it unselected to abstain.</p>
+                <div id="grid-president" class="candidate-grid"></div>
+            </div>
+
+            <!-- TAB: Secretary -->
+            <div id="pane-secretary" class="category-pane">
+                <p class="section-instruction">Select one candidate for the position of <strong>Secretary</strong>. You may also leave it unselected to abstain.</p>
+                <div id="grid-secretary" class="candidate-grid"></div>
+            </div>
+
+            <!-- TAB: Treasurer -->
+            <div id="pane-treasurer" class="category-pane">
+                <p class="section-instruction">Select one candidate for the position of <strong>Treasurer</strong>. You may also leave it unselected to abstain.</p>
+                <div id="grid-treasurer" class="candidate-grid"></div>
+            </div>
+
+            <!-- Prev / Next Panel -->
+            <div class="ballot-actions">
+                <button class="btn-secondary" id="ballot-prev-btn" disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Previous</span>
+                </button>
+                <button class="btn-primary" id="ballot-next-btn" style="width: auto; padding: 0.875rem 2rem;">
+                    <span>Next Position</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW: Results Dashboard -->
+        <section id="view-results" class="app-view">
+            <div class="dashboard-grid">
+                
+                <!-- Main Tally Pane -->
+                <div class="card-dashboard">
+                    <div class="dashboard-section-title">
+                        <span>Live Vote Statistics</span>
+                        <span class="logo-badge" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: var(--success);">Real-time</span>
+                    </div>
+
+                    <div class="dashboard-stats-header">
+                        <div class="stat-box">
+                            <div class="stat-value" id="results-total-voters">0</div>
+                            <div class="stat-label">Total Ballots Cast</div>
+                        </div>
+                    </div>
+
+                    <div class="tally-columns">
+                        <!-- President Tallies -->
+                        <div class="role-tally-section">
+                            <h2 class="role-tally-title">Presidential Election</h2>
+                            <div id="tally-president">
+                                <div class="empty-state">No votes have been recorded for President.</div>
+                            </div>
+                        </div>
+
+                        <!-- Secretary Tallies -->
+                        <div class="role-tally-section">
+                            <h2 class="role-tally-title">Secretary Election</h2>
+                            <div id="tally-secretary">
+                                <div class="empty-state">No votes have been recorded for Secretary.</div>
+                            </div>
+                        </div>
+
+                        <!-- Treasurer Tallies -->
+                        <div class="role-tally-section">
+                            <h2 class="role-tally-title">Treasurer Election</h2>
+                            <div id="tally-treasurer">
+                                <div class="empty-state">No votes have been recorded for Treasurer.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Casts Log Pane -->
+                <div class="card-dashboard" style="height: fit-content;">
+                    <div class="dashboard-section-title">Recent Activity</div>
+                    <div id="recent-votes-log" class="vote-log-list">
+                        <div class="empty-state">No ballots cast yet.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MAWD Student Council. All Rights Reserved.</p>
+    </footer>
+
+    <!-- MODAL: Review & Cast Vote -->
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeModal('review-modal')">&times;</button>
+            <h2 class="modal-title">Review Your Ballot</h2>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem;">Please review your selections below before submitting your official ballot. This action cannot be undone.</p>
+                <div id="review-slots-container" class="review-slots">
+                    <!-- Dynamic review entries -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="btn-cancel-vote">Back to Ballot</button>
+                <button class="btn-primary" id="btn-confirm-vote" style="background: var(--success); color: white;">Cast My Ballot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Admin Settings -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('admin-modal')">&times;</button>
+            <h2 class="modal-title">Election Administration</h2>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; font-size: 0.9rem;">Administrative configuration and utilities for testing the election workflow.</p>
+                
+                <!-- Rule Configuration -->
+                <div class="settings-option">
+                    <div>
+                        <div class="settings-label-title">Unique Positions</div>
+                        <div class="settings-label-desc">Candidates can only hold one office.</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="setting-duplicates" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Database Mode Indicator -->
+                <div class="settings-option" style="margin-top: 1rem;">
+                    <div>
+                        <div class="settings-label-title">Database Mode</div>
+                        <div class="settings-label-desc">Current database connection status.</div>
+                    </div>
+                    <span id="db-status-badge" class="logo-badge" style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: var(--warning); padding: 0.25rem 0.75rem;">Local Test Mode</span>
+                </div>
+
+                <!-- Firebase Configuration Form -->
+                <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                    <label class="form-label" style="margin-bottom: 0.5rem; display: block; font-size: 0.75rem; letter-spacing: 0.05em; font-weight: 700; color: var(--text-secondary);">Firebase SDK Web Config (JSON)</label>
+                    <textarea id="firebase-config-input" class="form-input" style="height: 120px; font-family: monospace; font-size: 0.8rem; resize: vertical; margin-bottom: 0.75rem;" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "myproject.firebaseapp.com",
+  "projectId": "myproject",
+  "storageBucket": "myproject.appspot.com",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'></textarea>
+                    <button class="btn-secondary" id="btn-save-firebase-config" style="width: 100%; justify-content: center; font-weight: 700;">
+                        <span>Apply & Connect Firestore</span>
+                    </button>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <label class="form-label" style="margin-bottom: 0.75rem;">Seed Election Data</label>
+                    <button class="btn-secondary" id="btn-simulated-votes" style="width: 100%; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                        </svg>
+                        <span>Generate 45 Mock Votes</span>
+                    </button>
+                </div>
+
+                <!-- Voter Activity Logs in Admin -->
+                <div style="margin-top: 1.5rem; border-top: 2.5px solid var(--border-color); padding-top: 1.5rem;">
+                    <label class="form-label" style="margin-bottom: 0.75rem;">Voter Logs (Ballots Cast)</label>
+                    <div id="admin-votes-log" style="max-height: 150px; overflow-y: auto; border: 2.5px solid var(--border-color); border-radius: 12px; padding: 0.5rem; background: #fafafa; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- Dynamic logs -->
+                    </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; border-top: 2.5px solid var(--border-color); padding-top: 1.5rem;">
+                    <label class="form-label" style="margin-bottom: 0.75rem; color: var(--danger);">Danger Zone</label>
+                    <button class="btn-primary" id="btn-reset-votes" style="width: 100%; background: var(--danger); color: white; justify-content: center;">
+                        <span>Reset All Election Data</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Area -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Firebase SDKs (Compatibility Mode) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
